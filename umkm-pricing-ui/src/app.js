@@ -773,12 +773,12 @@ function renderCalculator(portfolio) {
               Volume (${unit}/bulan)
             </label>
             <input
-              type="number"
+              type="text" inputmode="decimal" autocomplete="off"
               min="1"
               id="calc-batch-size"
               data-focus-key="calc-batch-size"
               value="${product.batchSize}"
-              class="w-full font-mono rounded-xl border border-slate-300 py-3 px-4 text-sm font-bold text-right text-slate-800 focus:border-brand-600 focus:ring-2 focus:ring-brand-500/20 outline-none"
+              class="w-full font-mono rounded-xl border border-slate-300 py-3 px-4 text-sm font-bold text-slate-800 focus:border-brand-600 focus:ring-2 focus:ring-brand-500/20 outline-none text-left"
             />
           </div>
 
@@ -881,10 +881,10 @@ function renderCalculator(portfolio) {
                   </label>
                   ${
                     m.calcMode === "yield"
-                      ? `<input type="number" min="0.1" step="0.1" data-mat-id="${esc(m.id)}" data-field="packQuantity" data-focus-key="cm-p-${esc(m.id)}" value="${m.packQuantity}"
-                           class="w-full font-mono text-xs font-semibold rounded-lg border-slate-300 py-2 px-3 bg-white text-right focus:border-brand-600 focus:ring-1 focus:ring-brand-500 outline-none" />`
-                      : `<input type="number" min="0" step="0.1" data-mat-id="${esc(m.id)}" data-field="usagePerUnit" data-focus-key="cm-u-${esc(m.id)}" value="${m.usagePerUnit}"
-                           class="w-full font-mono text-xs font-semibold rounded-lg border-slate-300 py-2 px-3 bg-white text-right focus:border-brand-600 focus:ring-1 focus:ring-brand-500 outline-none" />`
+                      ? `<input type="text" inputmode="decimal" autocomplete="off" min="0.1" step="0.1" data-mat-id="${esc(m.id)}" data-field="packQuantity" data-focus-key="cm-p-${esc(m.id)}" value="${m.packQuantity}"
+                           class="w-full font-mono text-xs font-semibold rounded-lg border-slate-300 py-2 px-3 bg-white focus:border-brand-600 focus:ring-1 focus:ring-brand-500 outline-none text-left" />`
+                      : `<input type="text" inputmode="decimal" autocomplete="off" min="0" step="0.1" data-mat-id="${esc(m.id)}" data-field="usagePerUnit" data-focus-key="cm-u-${esc(m.id)}" value="${m.usagePerUnit}"
+                           class="w-full font-mono text-xs font-semibold rounded-lg border-slate-300 py-2 px-3 bg-white focus:border-brand-600 focus:ring-1 focus:ring-brand-500 outline-none text-left" />`
                   }
                 </div>
                 <div class="col-span-1 md:col-span-4">
@@ -904,14 +904,14 @@ function renderCalculator(portfolio) {
                   <div class="relative">
                     <span class="absolute left-3 top-1/2 -translate-y-1/2 text-xs font-medium text-slate-400">Rp</span>
                     <input
-                      type="number"
+                      type="text" inputmode="decimal" autocomplete="off"
                       min="0"
                       step="100"
                       data-mat-id="${esc(m.id)}"
                       data-field="purchasePrice"
                       data-focus-key="cm-price-${esc(m.id)}"
                       value="${m.purchasePrice}"
-                      class="w-full font-mono text-xs font-bold rounded-lg border-slate-300 py-2 pl-9 pr-3 bg-white text-right focus:border-brand-600 focus:ring-1 focus:ring-brand-500 outline-none"
+                      class="w-full font-mono text-xs font-bold rounded-lg border-slate-300 py-2 pl-9 pr-3 bg-white focus:border-brand-600 focus:ring-1 focus:ring-brand-500 outline-none text-left"
                     />
                   </div>
                 </div>
@@ -927,7 +927,7 @@ function renderCalculator(portfolio) {
                   ${
                     m.calcMode === "usage"
                       ? `<span class="text-slate-500">Isi/${esc(m.purchaseUnit)}:</span>
-                         <input type="number" min="0.1" step="1" class="w-16 font-mono text-[11.5px] font-semibold rounded-lg border-slate-300 py-1 px-2 bg-white text-right"
+                         <input type="text" inputmode="decimal" autocomplete="off" min="0.1" step="1" class="w-16 font-mono text-[11.5px] font-semibold rounded-lg border-slate-300 py-1 px-2 bg-white text-left"
                            data-mat-id="${esc(m.id)}" data-field="packQuantity" data-focus-key="cm-pk-${esc(m.id)}" value="${m.packQuantity}" />`
                       : ""
                   }
@@ -1064,7 +1064,7 @@ function renderCalculator(portfolio) {
                       </label>
                       <div class="relative">
                         <input
-                          type="number"
+                          type="text" inputmode="decimal" autocomplete="off"
                           min="0"
                           step="1"
                           id="ovh-watt-${esc(o.id)}"
@@ -1073,7 +1073,7 @@ function renderCalculator(portfolio) {
                           data-field="watt"
                           data-focus-key="co-w-${esc(o.id)}"
                           value="${o.watt}"
-                          class="w-full font-mono text-xs font-semibold rounded-lg border-slate-300 py-2 px-3 pr-8 bg-white focus:border-brand-600 focus:ring-1 focus:ring-brand-500 outline-none disabled:opacity-50"
+                          class="w-full font-mono text-xs font-semibold rounded-lg border-slate-300 py-2 px-3 pr-8 bg-white focus:border-brand-600 focus:ring-1 focus:ring-brand-500 outline-none disabled:opacity-50 text-left"
                         />
                         <span class="absolute right-3 top-1/2 -translate-y-1/2 text-[11px] font-mono font-medium text-slate-400">W</span>
                       </div>
@@ -1084,7 +1084,7 @@ function renderCalculator(portfolio) {
                       </label>
                       <div class="relative">
                         <input
-                          type="number"
+                          type="text" inputmode="decimal" autocomplete="off"
                           min="0"
                           step="0.1"
                           id="ovh-hours-${esc(o.id)}"
@@ -1093,7 +1093,7 @@ function renderCalculator(portfolio) {
                           data-field="hoursPerUnit"
                           data-focus-key="co-h-${esc(o.id)}"
                           value="${o.hoursPerUnit}"
-                          class="w-full font-mono text-xs font-semibold rounded-lg border-slate-300 py-2 px-3 pr-10 bg-white focus:border-brand-600 focus:ring-1 focus:ring-brand-500 outline-none disabled:opacity-50"
+                          class="w-full font-mono text-xs font-semibold rounded-lg border-slate-300 py-2 px-3 pr-10 bg-white focus:border-brand-600 focus:ring-1 focus:ring-brand-500 outline-none disabled:opacity-50 text-left"
                         />
                         <span class="absolute right-3 top-1/2 -translate-y-1/2 text-[11px] font-mono font-medium text-slate-400">Jam</span>
                       </div>
@@ -1162,7 +1162,7 @@ function renderCalculator(portfolio) {
                       <div>
                         <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1" for="ovh-rate-${esc(o.id)}">Tarif Listrik (Rp/kWh)</label>
                         <input
-                          type="number"
+                          type="text" inputmode="decimal" autocomplete="off"
                           min="0"
                           step="50"
                           id="ovh-rate-${esc(o.id)}"
@@ -1171,13 +1171,13 @@ function renderCalculator(portfolio) {
                           data-field="ratePerKwh"
                           data-focus-key="co-r-${esc(o.id)}"
                           value="${o.ratePerKwh}"
-                          class="w-full font-mono text-xs font-bold rounded-lg border-slate-300 py-1.5 px-2.5 bg-white text-right"
+                          class="w-full font-mono text-xs font-bold rounded-lg border-slate-300 py-1.5 px-2.5 bg-white text-left"
                         />
                       </div>
                       <div>
                         <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1" for="ovh-bill-${esc(o.id)}">Tagihan / Bulan (Rp)</label>
                         <input
-                          type="number"
+                          type="text" inputmode="decimal" autocomplete="off"
                           min="0"
                           step="500"
                           id="ovh-bill-${esc(o.id)}"
@@ -1186,7 +1186,7 @@ function renderCalculator(portfolio) {
                           data-field="monthlyBill"
                           data-focus-key="co-mb-${esc(o.id)}"
                           value="${Math.round(o.computedMonthlyBill)}"
-                          class="w-full font-mono text-xs font-bold rounded-lg border-slate-300 py-1.5 px-2.5 bg-white text-right"
+                          class="w-full font-mono text-xs font-bold rounded-lg border-slate-300 py-1.5 px-2.5 bg-white text-left"
                         />
                       </div>
                     </div>
@@ -1245,14 +1245,14 @@ function renderCalculator(portfolio) {
                         ${isWater ? `Meter Kubik (m³) / Pemakaian per ${unit}` : `Pemakaian per ${unit}`}
                       </label>
                       <input
-                        type="number"
+                        type="text" inputmode="decimal" autocomplete="off"
                         min="0"
                         step="${isWater ? "0.01" : "0.1"}"
                         data-ovh-id="${esc(o.id)}"
                         data-field="usageVolume"
                         data-focus-key="co-uv-${esc(o.id)}"
                         value="${o.usageVolume}"
-                        class="w-full font-mono text-xs font-semibold rounded-lg border-slate-300 py-2 px-3 text-right bg-white focus:border-brand-600 focus:ring-1 focus:ring-brand-500 outline-none"
+                        class="w-full font-mono text-xs font-semibold rounded-lg border-slate-300 py-2 px-3 bg-white focus:border-brand-600 focus:ring-1 focus:ring-brand-500 outline-none text-left"
                       />
                     </div>
                     <div class="col-span-4">
@@ -1275,14 +1275,14 @@ function renderCalculator(portfolio) {
                     <div class="relative">
                       <span class="absolute left-3 top-1/2 -translate-y-1/2 text-xs font-medium text-slate-400">Rp</span>
                       <input
-                        type="number"
+                        type="text" inputmode="decimal" autocomplete="off"
                         min="0"
                         step="500"
                         data-ovh-id="${esc(o.id)}"
                         data-field="monthlyBill"
                         data-focus-key="co-mb-${esc(o.id)}"
                         value="${o.monthlyBill}"
-                        class="w-full font-mono text-xs font-bold rounded-lg border-slate-300 py-2 pl-9 pr-3 bg-white text-right focus:border-brand-600 focus:ring-1 focus:ring-brand-500 outline-none"
+                        class="w-full font-mono text-xs font-bold rounded-lg border-slate-300 py-2 pl-9 pr-3 bg-white focus:border-brand-600 focus:ring-1 focus:ring-brand-500 outline-none text-left"
                       />
                     </div>
                     <p class="text-[11px] text-slate-400 mt-1 italic">
@@ -1360,13 +1360,13 @@ function renderCalculator(portfolio) {
                 <div>
                   <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Jml Orang</label>
                   <input
-                    type="number"
+                    type="text" inputmode="decimal" autocomplete="off"
                     min="1"
                     data-lab-id="${esc(l.id)}"
                     data-field="workerCount"
                     data-focus-key="cl-wc-${esc(l.id)}"
                     value="${l.workerCount}"
-                    class="w-full font-mono text-xs font-semibold rounded-lg border-slate-300 py-2 px-3 text-right bg-white focus:border-brand-600 focus:ring-1 focus:ring-brand-500 outline-none"
+                    class="w-full font-mono text-xs font-semibold rounded-lg border-slate-300 py-2 px-3 bg-white focus:border-brand-600 focus:ring-1 focus:ring-brand-500 outline-none text-left"
                   />
                 </div>
                 <div>
@@ -1386,14 +1386,14 @@ function renderCalculator(portfolio) {
                   <div class="relative">
                     <span class="absolute left-3 top-1/2 -translate-y-1/2 text-xs font-medium text-slate-400">Rp</span>
                     <input
-                      type="number"
+                      type="text" inputmode="decimal" autocomplete="off"
                       min="0"
                       step="500"
                       data-lab-id="${esc(l.id)}"
                       data-field="rate"
                       data-focus-key="cl-rate-${esc(l.id)}"
                       value="${l.rate}"
-                      class="w-full font-mono text-xs font-bold rounded-lg border-slate-300 py-2 pl-9 pr-3 bg-white text-right focus:border-brand-600 focus:ring-1 focus:ring-brand-500 outline-none"
+                      class="w-full font-mono text-xs font-bold rounded-lg border-slate-300 py-2 pl-9 pr-3 bg-white focus:border-brand-600 focus:ring-1 focus:ring-brand-500 outline-none text-left"
                     />
                   </div>
                 </div>
@@ -1411,7 +1411,7 @@ function renderCalculator(portfolio) {
                   ${
                     l.payType !== "per_product"
                       ? `<span>Durasi/${unit}:</span>
-                         <input type="number" min="0.1" step="0.25" class="w-16 font-mono text-xs font-semibold rounded-lg border-slate-300 py-1 px-2 bg-white text-right"
+                         <input type="text" inputmode="decimal" autocomplete="off" min="0.1" step="0.25" class="w-16 font-mono text-xs font-semibold rounded-lg border-slate-300 py-1 px-2 bg-white text-left"
                            data-lab-id="${esc(l.id)}" data-field="workAmountPerUnit" data-focus-key="cl-amt-${esc(l.id)}" value="${l.workAmountPerUnit}" />
                          <span>${l.payType === "per_hour" ? "jam" : "hari"}</span>`
                       : `<span>Upah langsung per 1 ${unit}</span>`
@@ -1696,14 +1696,14 @@ function renderCostPools(portfolio) {
                     <div class="flex items-center gap-3 pt-1">
                       <span class="text-xs text-slate-500 font-medium">Volume Driver/${unit}:</span>
                       <input
-                        type="number"
+                        type="text" inputmode="decimal" autocomplete="off"
                         min="0.1"
                         step="1"
                         aria-label="Volume driver per ${unit}"
                         data-driver-pool="${esc(a.id)}"
                         data-focus-key="cd-${esc(a.id)}"
                         value="${a.driverPerUnit}"
-                        class="w-20 h-8 text-center font-mono text-xs font-bold text-slate-800 border-slate-300 rounded-lg focus:ring-brand-500 focus:border-brand-500 bg-white shadow-inner"
+                        class="w-20 h-8 font-mono text-xs font-bold text-slate-800 border-slate-300 rounded-lg focus:ring-brand-500 focus:border-brand-500 bg-white shadow-inner text-left"
                       />
                       <span class="text-xs text-slate-400 font-medium">(${fmt(a.driverPerMonth, 0)} ${esc(a.capacityUnit.toLowerCase())} / bln)</span>
                     </div>
@@ -1912,8 +1912,8 @@ function renderProfitView(portfolio) {
                   <input type="range" min="0" max="100" step="1" id="calc-margin-range" value="${pr.costPlus.marginPct}"
                     class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer" />
                   <div class="w-20 shrink-0">
-                    <input type="number" min="0" max="300" id="calc-margin-num" data-focus-key="calc-margin-num" value="${pr.costPlus.marginPct}"
-                      class="w-full text-center font-mono font-bold text-sm bg-slate-50 border border-slate-300 rounded-lg py-1.5 px-2 focus:ring-brand-500 focus:border-brand-500" />
+                    <input type="text" inputmode="decimal" autocomplete="off" min="0" max="300" id="calc-margin-num" data-focus-key="calc-margin-num" value="${pr.costPlus.marginPct}"
+                      class="w-full font-mono font-bold text-sm bg-slate-50 border border-slate-300 rounded-lg py-1.5 px-2 focus:ring-brand-500 focus:border-brand-500 text-left" />
                   </div>
                 </div>
                 <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
@@ -1947,10 +1947,10 @@ function renderProfitView(portfolio) {
                     <option value="custom" ${product.pricing.valueBasedBaseMode === "custom" ? "selected" : ""}>Dasar Kustom</option>
                     <option value="cost_basis" ${product.pricing.valueBasedBaseMode === "cost_basis" ? "selected" : ""}>Dari HPP (${rpCompact(pr.selectedCostPerUnit)})</option>
                   </select>
-                  <input type="number" min="0" step="500" id="calc-vb-base" data-focus-key="calc-vb-base"
+                  <input type="text" inputmode="decimal" autocomplete="off" min="0" step="500" id="calc-vb-base" data-focus-key="calc-vb-base"
                     ${product.pricing.valueBasedBaseMode !== "custom" ? "disabled" : ""}
                     value="${pr.valueBased.basePrice}"
-                    class="font-mono text-xs font-bold bg-white border border-slate-300 rounded-lg px-3 py-2 text-right disabled:opacity-50" />
+                    class="font-mono text-xs font-bold bg-white border border-slate-300 rounded-lg px-3 py-2 disabled:opacity-50 text-left" />
                 </div>
                 <div class="space-y-2">
                   ${pr.valueBased.factors
@@ -1963,7 +1963,7 @@ function renderProfitView(portfolio) {
                         <span>${esc(f.label)}</span>
                       </label>
                       <div class="flex items-center gap-2 text-xs">
-                        <input type="number" min="0" max="50" class="w-16 font-mono text-xs font-bold text-right rounded-lg border-slate-300 py-1 px-2"
+                        <input type="text" inputmode="decimal" autocomplete="off" min="0" max="50" class="w-16 font-mono text-xs font-bold rounded-lg border-slate-300 py-1 px-2 text-left"
                           data-vf-pct="${esc(f.id)}" data-focus-key="vf-${esc(f.id)}" value="${f.percent}" />
                         <span>%</span>
                         <span class="font-mono font-bold text-brand-700 min-w-[78px] text-right">+${rpCompact(f.addedAmount)}</span>
@@ -2072,8 +2072,8 @@ function renderProfitView(portfolio) {
             <label class="block text-xs font-bold text-slate-700 uppercase tracking-wide" for="pp-fixed">Biaya Tetap Operasional / Bulan (Rp)</label>
             <div class="mt-1 relative">
               <span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400 font-semibold text-xs">Rp</span>
-              <input type="number" min="0" step="50000" id="pp-fixed" data-focus-key="pp-fixed" value="${product.profitPlan.monthlyFixedCost}"
-                class="pl-10 w-full font-mono text-sm font-semibold bg-white border border-slate-300 rounded-lg py-2 focus:ring-brand-500 focus:border-brand-500" />
+              <input type="text" inputmode="decimal" autocomplete="off" min="0" step="50000" id="pp-fixed" data-focus-key="pp-fixed" value="${product.profitPlan.monthlyFixedCost}"
+                class="pl-10 w-full font-mono text-sm font-semibold bg-white border border-slate-300 rounded-lg py-2 focus:ring-brand-500 focus:border-brand-500 text-left" />
             </div>
             <p class="text-[11px] text-slate-400 mt-1">Misal: sewa workshop, kuota internet, promosi berbayar</p>
           </div>
@@ -2081,8 +2081,8 @@ function renderProfitView(portfolio) {
             <label class="block text-xs font-bold text-slate-700 uppercase tracking-wide" for="pp-target">Target Laba Bersih / Bulan (Rp)</label>
             <div class="mt-1 relative">
               <span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400 font-semibold text-xs">Rp</span>
-              <input type="number" min="0" step="100000" id="pp-target" data-focus-key="pp-target" value="${product.profitPlan.monthlyTargetProfit}"
-                class="pl-10 w-full font-mono text-sm font-bold text-slate-900 bg-white border border-slate-300 rounded-lg py-2 focus:ring-brand-500 focus:border-brand-500" />
+              <input type="text" inputmode="decimal" autocomplete="off" min="0" step="100000" id="pp-target" data-focus-key="pp-target" value="${product.profitPlan.monthlyTargetProfit}"
+                class="pl-10 w-full font-mono text-sm font-bold text-slate-900 bg-white border border-slate-300 rounded-lg py-2 focus:ring-brand-500 focus:border-brand-500 text-left" />
             </div>
             <p class="text-[11px] text-slate-400 mt-1">Keuntungan bersih yang diharapkan per bulan</p>
           </div>
@@ -2491,15 +2491,15 @@ function renderPoolModal(portfolio) {
                     </div>
                     <div>
                       <label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Driver / ${unit}</label>
-                      <input type="number" min="0.1" step="1" data-driver-pool="${esc(a.id)}" data-focus-key="pl-m-du-${esc(a.id)}"
-                        value="${a.driverPerUnit}" class="w-full text-right font-mono text-xs font-bold py-1.5 px-2.5 border border-slate-200 rounded-lg bg-white" />
+                      <input type="text" inputmode="decimal" autocomplete="off" min="0.1" step="1" data-driver-pool="${esc(a.id)}" data-focus-key="pl-m-du-${esc(a.id)}"
+                        value="${a.driverPerUnit}" class="w-full font-mono text-xs font-bold py-1.5 px-2.5 border border-slate-200 rounded-lg bg-white text-left" />
                     </div>
                   </div>
                   <div class="grid grid-cols-2 gap-2.5 items-end">
                     <div>
                       <label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Biaya / Bulan (Rp)</label>
-                      <input type="number" min="0" step="1000" data-pool-id="${esc(a.id)}" data-field="monthlyBudget" data-focus-key="pl-m-bgt-${esc(a.id)}"
-                        value="${a.monthlyBudget}" class="w-full text-right font-mono text-xs py-1.5 px-2.5 border border-slate-200 rounded-lg bg-white" />
+                      <input type="text" inputmode="decimal" autocomplete="off" min="0" step="1000" data-pool-id="${esc(a.id)}" data-field="monthlyBudget" data-focus-key="pl-m-bgt-${esc(a.id)}"
+                        value="${a.monthlyBudget}" class="w-full font-mono text-xs py-1.5 px-2.5 border border-slate-200 rounded-lg bg-white text-left" />
                     </div>
                     <div class="text-right">
                       <span class="text-[10px] text-slate-400 block">${fmt(a.driverPerMonth, 0)} ${esc(a.capacityUnit.toLowerCase())}/bln</span>
@@ -2543,15 +2543,15 @@ function renderPoolModal(portfolio) {
                         value="${esc(a.driverName)}" class="w-full text-xs py-1 px-2 border border-slate-200 rounded-md bg-white" />
                     </td>
                     <td class="py-3 px-3 text-center">
-                      <input type="number" min="0.1" step="1" data-driver-pool="${esc(a.id)}" data-focus-key="pl-du-${esc(a.id)}"
-                        value="${a.driverPerUnit}" class="w-16 text-center font-mono text-xs font-bold py-1 px-1 border border-slate-200 rounded-md bg-white" />
+                      <input type="text" inputmode="decimal" autocomplete="off" min="0.1" step="1" data-driver-pool="${esc(a.id)}" data-focus-key="pl-du-${esc(a.id)}"
+                        value="${a.driverPerUnit}" class="w-16 font-mono text-xs font-bold py-1 px-1 border border-slate-200 rounded-md bg-white text-left" />
                     </td>
                     <td class="py-3 px-3 text-center font-mono font-medium text-slate-600">
                       <span class="bg-slate-100 px-2 py-0.5 rounded">${fmt(a.driverPerMonth, 0)} ${esc(a.capacityUnit.toLowerCase())}</span>
                     </td>
                     <td class="py-3 px-3 text-right">
-                      <input type="number" min="0" step="1000" data-pool-id="${esc(a.id)}" data-field="monthlyBudget" data-focus-key="pl-bgt-${esc(a.id)}"
-                        value="${a.monthlyBudget}" class="w-24 text-right font-mono text-xs py-1 px-2 border border-slate-200 rounded-md bg-white" />
+                      <input type="text" inputmode="decimal" autocomplete="off" min="0" step="1000" data-pool-id="${esc(a.id)}" data-field="monthlyBudget" data-focus-key="pl-bgt-${esc(a.id)}"
+                        value="${a.monthlyBudget}" class="w-24 font-mono text-xs py-1 px-2 border border-slate-200 rounded-md bg-white text-left" />
                     </td>
                     <td class="py-3 px-3 text-right">
                       <span class="font-mono font-bold text-brand-700 bg-emerald-50 border border-emerald-100 px-2 py-0.5 rounded inline-block">
@@ -2897,7 +2897,7 @@ function renderDrawer() {
         <div class="grid grid-cols-2 gap-3">
           <div>
             <label class="block text-xs font-semibold text-slate-600 mb-1">Target Keuntungan (%)</label>
-            <input type="number" min="0" max="300" class="w-full font-mono text-xs font-bold rounded-lg border-slate-300 py-2 px-3 text-right"
+            <input type="text" inputmode="decimal" autocomplete="off" min="0" max="300" class="w-full font-mono text-xs font-bold rounded-lg border-slate-300 py-2 px-3 text-left"
               id="drawer-margin" data-focus-key="dr-margin" value="${product.pricing.marginPercent}" />
           </div>
           <div>
@@ -2937,11 +2937,13 @@ function renderDrawer() {
 function captureFocus() {
   const el = document.activeElement;
   if (!el || !el.dataset || !el.dataset.focusKey) return null;
-  const info = { key: el.dataset.focusKey, start: null, end: null };
+  const info = { key: el.dataset.focusKey, start: null, end: null, raw: null };
   if (el.tagName === "INPUT" && (el.type === "text" || el.type === "search")) {
     info.start = el.selectionStart;
     info.end = el.selectionEnd;
   }
+  // simpan teks mentah input angka (mis. "", "0.", "1.5") agar tidak ditimpa angka hasil olahan saat render
+  if (el.inputMode === "decimal") info.raw = el.value;
   return info;
 }
 
@@ -2949,6 +2951,7 @@ function restoreFocus(info) {
   if (!info) return;
   const el = document.querySelector(`[data-focus-key="${CSS.escape(info.key)}"]`);
   if (!el) return;
+  if (info.raw !== null && el.value !== info.raw) el.value = info.raw;
   el.focus();
   if (info.start !== null && typeof el.setSelectionRange === "function") {
     try {
@@ -3552,7 +3555,7 @@ function handleSharedFieldUpdate(e) {
       item[t.dataset.field] =
         t.type === "checkbox"
           ? t.checked
-          : t.type === "number"
+          : t.inputMode === "decimal"
           ? safeNumber(t.value, 0)
           : t.value;
       saveState();
@@ -3563,7 +3566,7 @@ function handleSharedFieldUpdate(e) {
   if (t.dataset.labId && t.dataset.field) {
     const item = p.labor.find((l) => l.id === t.dataset.labId);
     if (item) {
-      item[t.dataset.field] = t.type === "number" ? safeNumber(t.value, 0) : t.value;
+      item[t.dataset.field] = t.inputMode === "decimal" ? safeNumber(t.value, 0) : t.value;
       saveState();
       render();
     }
@@ -3575,7 +3578,7 @@ function handleSharedFieldUpdate(e) {
       item[t.dataset.field] =
         t.type === "checkbox"
           ? t.checked
-          : t.type === "number"
+          : t.inputMode === "decimal"
           ? safeNumber(t.value, 0)
           : t.value;
       saveState();
@@ -3592,7 +3595,7 @@ function handleSharedFieldUpdate(e) {
   if (t.dataset.poolId && t.dataset.field) {
     const pool = state.costPools.find((pl) => pl.id === t.dataset.poolId);
     if (pool) {
-      pool[t.dataset.field] = t.type === "number" ? safeNumber(t.value, 0) : t.value;
+      pool[t.dataset.field] = t.inputMode === "decimal" ? safeNumber(t.value, 0) : t.value;
       saveState();
       render();
     }
@@ -3765,6 +3768,37 @@ drawerBackdrop.addEventListener("input", (e) => {
 });
 drawerBackdrop.addEventListener("change", (e) => {
   if (e.target.tagName === "SELECT") handleDrawerUpdate(e);
+});
+
+// Input angka (inputmode="decimal"): hanya digit & satu titik desimal; koma diubah jadi titik
+document.addEventListener(
+  "input",
+  (e) => {
+    const t = e.target;
+    if (t.inputMode !== "decimal") return;
+    let clean = t.value.replace(/,/g, ".").replace(/[^\d.]/g, "");
+    const dot = clean.indexOf(".");
+    if (dot !== -1) clean = clean.slice(0, dot + 1) + clean.slice(dot + 1).replace(/\./g, "");
+    if (clean !== t.value) {
+      const pos = Math.max(0, (t.selectionStart ?? clean.length) - (t.value.length - clean.length));
+      t.value = clean;
+      t.setSelectionRange(pos, pos);
+    }
+  },
+  true
+);
+// Selesai mengisi: rapikan tampilan ("" → nilai min/0, "5." → "5", "007" → "7").
+// Pakai focusout, bukan change: input dibuat ulang tiap render sehingga change sering tidak terpicu.
+document.addEventListener("focusout", (e) => {
+  const t = e.target;
+  if (t.inputMode !== "decimal") return;
+  const min = t.hasAttribute("min") ? Number(t.getAttribute("min")) : 0;
+  const empty = t.value.trim() === "" || !Number.isFinite(Number(t.value));
+  const n = empty ? min : Number(t.value);
+  if (String(n) === t.value) return;
+  t.value = String(n);
+  // kosong → min: sinkronkan state (selain itu nilai di state sudah sama)
+  if (empty && n !== 0) t.dispatchEvent(new Event("input", { bubbles: true }));
 });
 
 // Boot
