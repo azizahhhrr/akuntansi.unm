@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RCRAFT — Sistem HPP ABC &amp; Penentuan Harga Jual UMKM</title>
+  <title>RCRAFT — Sistem HPP UMKM Metode Activity-Based Costing</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -41,258 +41,82 @@
   </script>
   <link rel="stylesheet" href="./src/styles.css" />
 </head>
-<body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen overflow-x-hidden">
-  <!-- Loading Splash Screen (RCRAFT) -->
-  <div class="loading-screen" id="loading-screen" role="status" aria-label="Memuat aplikasi RCRAFT">
-    <div class="loading-card">
-      <div class="mx-auto mb-4 flex items-center justify-center">
-        <img src="./assets/rcraft-logo.jpg" alt="Logo RCRAFT" class="h-20 w-auto object-contain rounded-xl" />
-      </div>
-      <h1 class="font-display text-xl font-bold text-slate-900 tracking-tight">RCRAFT &mdash; Sistem HPP UMKM</h1>
-      <p class="text-xs text-slate-500 mt-1 mb-4">
-        Rethink &bull; Recycle &bull; Recraft &mdash; Menyiapkan kalkulator HPP ABC, BOP, dan simulasi harga jual...
-      </p>
-      <div class="loading-bar-track">
-        <div class="loading-bar-fill"></div>
-      </div>
-      <div class="loading-meta">
-        <span id="loading-status-text">Menghubungkan data Tas Tutup Botol Daur Ulang...</span>
-        <button type="button" class="btn-skip-load" id="btn-skip-loading">Masuk Sekarang &rarr;</button>
-      </div>
-    </div>
-  </div>
+<body class="bg-[#f6f8fa] text-slate-800 font-sans antialiased min-h-screen overflow-x-hidden">
+  <div id="app-shell" class="app-shell min-h-screen w-full lg:flex">
+    <!--
+      Sidebar (desktop >= 1024px): brand, menu, ringkasan HPP, akun.
+      Di HP/tablet hanya menu di dalamnya yang tampil, menempel di bawah layar.
+    -->
+    <aside id="sidebar" class="lg:sticky lg:top-0 lg:h-screen lg:w-60 lg:shrink-0 lg:flex lg:flex-col lg:bg-white lg:border-r lg:border-slate-200/80">
+      <a href="#/beranda" class="hidden lg:flex items-center gap-2.5 px-5 h-16 border-b border-slate-100" title="Beranda RCRAFT">
+        <img src="./assets/rcraft-logo.jpg" alt="RCRAFT" class="h-9 w-9 object-contain rounded-xl border border-slate-200/80 bg-white p-0.5 shrink-0" />
+        <span class="leading-tight">
+          <span class="block font-display font-bold text-slate-900 tracking-tight text-[15px]">RCRAFT</span>
+          <span class="block text-[11px] font-medium text-slate-500">Kalkulator HPP UMKM</span>
+        </span>
+      </a>
 
-  <!-- Standalone Fullscreen Welcome / Access View (Image 1) -->
-  <div id="welcome-screen" class="hidden min-h-screen w-full bg-[#f8f9ff]"></div>
-
-  <!-- Mobile Sidebar Backdrop -->
-  <div id="sidebar-backdrop" class="fixed inset-0 bg-slate-900/40 backdrop-blur-[2px] z-30 hidden lg:hidden"></div>
-
-  <div id="app-shell" class="min-h-screen flex w-full">
-    <!-- Sidebar Navigasi Utama -->
-    <aside
-      id="sidebar"
-      aria-label="Navigasi utama"
-      class="w-72 bg-white border-r border-slate-200 flex flex-col justify-between shrink-0 fixed inset-y-0 left-0 z-40 transform -translate-x-full lg:translate-x-0 lg:sticky lg:top-0 lg:h-screen transition-transform duration-200 ease-out"
-    >
-      <div class="p-5 flex-1 overflow-y-auto">
-        <!-- Brand Header -->
-        <div class="flex items-center justify-between gap-2 pb-5 border-b border-slate-100">
-          <button
-            type="button"
-            data-goto="welcome"
-            title="Lihat Beranda RCRAFT"
-            class="flex items-center gap-3 text-left group min-w-0"
-          >
-            <img
-              src="./assets/rcraft-logo.jpg"
-              alt="RCRAFT Logo"
-              class="h-11 w-11 object-contain rounded-xl border border-slate-100 bg-white p-0.5 shrink-0 shadow-2xs group-hover:scale-105 transition-transform"
-            />
-            <div class="min-w-0">
-              <div class="flex items-center gap-1.5">
-                <span class="font-display font-bold text-slate-900 tracking-tight text-base leading-none">RCRAFT</span>
-                <span class="px-1.5 py-0.5 text-[10px] font-bold tracking-wider text-brand-primary bg-emerald-100 border border-emerald-200 rounded">
-                  UMKM
-                </span>
-              </div>
-              <p class="text-[10px] uppercase font-bold text-slate-400 tracking-wider mt-1 truncate">
-                RETHINK RECYCLE RECRAFT
-              </p>
-            </div>
-          </button>
-
-          <button
-            type="button"
-            id="btn-close-mobile-menu"
-            aria-label="Tutup menu"
-            class="lg:hidden p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100"
-          >
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+      <!-- Menu utama: bawah layar di HP/tablet, daftar vertikal di sidebar desktop -->
+      <nav id="main-nav" aria-label="Menu utama" class="main-nav">
+        <a href="#/beranda" data-nav="beranda" class="main-nav-item">
+          <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1v-9.5z"></path>
+          </svg>
+          <span>Beranda</span>
+        </a>
+        <a href="#/hpp/pencucian" data-nav="hpp" class="main-nav-item">
+          <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="5" y="3" width="14" height="18" rx="2" stroke-width="2"></rect>
+            <path stroke-linecap="round" stroke-width="2" d="M9 7h6M9 11h.01M12 11h.01M15 11h.01M9 15h.01M12 15h.01M15 15h.01"></path>
+          </svg>
+          <span>Hitung HPP</span>
+        </a>
+        <a href="#/harga" data-nav="harga" class="main-nav-item">
+          <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M3 11.5V5a2 2 0 012-2h6.5a2 2 0 011.4.6l7.5 7.5a2 2 0 010 2.8l-6.5 6.5a2 2 0 01-2.8 0l-7.5-7.5A2 2 0 013 11.5z"></path>
+          </svg>
+          <span>Harga &amp; Laba</span>
+        </a>
+        <button type="button" data-open-account class="main-nav-item lg:hidden">
+          <span class="relative">
+            <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM4 21a8 8 0 0116 0"></path>
             </svg>
-          </button>
-        </div>
+            <span data-sync-dot class="absolute -top-0.5 -right-1 w-2 h-2 rounded-full ring-2 ring-white bg-emerald-500"></span>
+          </span>
+          <span>Akun</span>
+        </button>
+      </nav>
 
-        <!-- Navigation Links -->
-        <nav class="mt-6 space-y-1.5 font-medium text-sm" id="main-nav">
-          <button
-            type="button"
-            data-route="dashboard"
-            class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-left transition-all"
-          >
-            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <rect height="7" rx="1.5" stroke-width="2" width="7" x="3" y="3"></rect>
-              <rect height="7" rx="1.5" stroke-width="2" width="7" x="14" y="3"></rect>
-              <rect height="7" rx="1.5" stroke-width="2" width="7" x="14" y="14"></rect>
-              <rect height="7" rx="1.5" stroke-width="2" width="7" x="3" y="14"></rect>
-            </svg>
-            <span>Tampilan</span>
-          </button>
-
-          <!-- Expandable Kalkulator Parent -->
-          <div class="pt-0.5 space-y-1">
-            <button
-              type="button"
-              id="calc-dropdown-btn"
-              class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-slate-700 hover:bg-slate-100 hover:text-slate-900 transition-all"
-            >
-              <span class="flex items-center gap-3">
-                <svg class="w-4 h-4 text-slate-400" id="calc-parent-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <rect height="20" rx="2" stroke-width="2" width="16" x="4" y="2"></rect>
-                  <line stroke-width="2" x1="8" x2="16" y1="6" y2="6"></line>
-                  <line stroke-width="2" x1="16" x2="16" y1="14" y2="18"></line>
-                  <path d="M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M8 18h.01M12 18h.01" stroke-linecap="round" stroke-width="2"></path>
-                </svg>
-                <span>Kalkulator</span>
-              </span>
-              <svg class="w-4 h-4 text-slate-400 transition-transform duration-200 rotate-180" id="calc-chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
-              </svg>
-            </button>
-
-            <div class="ml-4 pl-3.5 border-l-2 border-slate-200 space-y-1" id="calc-submenu">
-              <button
-                type="button"
-                data-route="calculator"
-                class="nav-subitem w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs font-semibold transition-all text-left"
-              >
-                <span class="flex items-center gap-2">
-                  <span class="sub-dot w-1.5 h-1.5 rounded-full bg-slate-400"></span>
-                  <span>Biaya Produksi</span>
-                </span>
-              </button>
-              <button
-                type="button"
-                data-route="costpools"
-                class="nav-subitem w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs font-semibold transition-all text-left"
-              >
-                <span class="flex items-center gap-2">
-                  <span class="sub-dot w-1.5 h-1.5 rounded-full bg-slate-400"></span>
-                  <span>Aktivitas ABC</span>
-                </span>
-                <span class="sub-badge text-[10px] px-1.5 py-0.5 rounded font-mono font-bold bg-slate-100 text-slate-600">BOP</span>
-              </button>
-            </div>
-          </div>
-
-          <button
-            type="button"
-            data-route="profit"
-            class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-left transition-all"
-          >
-            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
-            </svg>
-            <span>Penentuan Harga Jual</span>
-          </button>
-        </nav>
-      </div>
-
-      <!-- Sidebar Footer Profile -->
-      <div class="p-4 border-t border-slate-100 bg-slate-50/60 space-y-2">
-        <div class="flex items-center justify-between gap-2">
-          <button
-            type="button"
-            id="btn-sidebar-profile"
-            class="flex items-center gap-2.5 text-left hover:bg-white p-1.5 rounded-xl transition-colors flex-1 min-w-0"
-            title="Klik untuk ganti pengelola / buka log"
-          >
-            <div
-              id="sidebar-avatar-initials"
-              class="w-9 h-9 rounded-full bg-slate-200 border border-slate-300 flex items-center justify-center font-bold text-slate-700 text-xs shrink-0"
-            >
-              AR
-            </div>
-            <div class="flex-1 min-w-0">
-              <p id="sidebar-owner-name" class="text-xs font-bold text-slate-900 truncate">ADMIN RCRAFT</p>
-              <p id="sidebar-owner-email" class="text-[11px] text-slate-500 truncate">admin@rcraft.id</p>
-            </div>
-          </button>
-          <span class="inline-flex px-2 py-0.5 text-[10px] font-semibold text-emerald-800 bg-emerald-100 rounded-full shrink-0">UMKM</span>
-        </div>
+      <!-- Bawah sidebar (desktop): ringkasan HPP + akun -->
+      <div class="hidden lg:block mt-auto p-4 border-t border-slate-100 space-y-3">
+        <div data-hpp-summary class="rounded-xl bg-emerald-50 border border-emerald-200/80 px-3 py-2.5 text-xs"></div>
         <button
           type="button"
-          id="btn-reset-demo"
-          class="w-full text-left px-2 py-1 text-[11px] font-semibold text-slate-400 hover:text-brand-700 transition-colors"
+          data-open-account
+          class="w-full flex items-center gap-2.5 p-2 rounded-xl hover:bg-slate-50 text-left transition-colors"
         >
-          &#8635; Muat Ulang Data Awal
+          <span class="relative shrink-0">
+            <span id="user-avatar-initials" class="w-8 h-8 rounded-full bg-blue-700 text-white font-bold text-xs flex items-center justify-center">AR</span>
+            <span data-sync-dot title="Tersinkronisasi dengan Backend SQLite" class="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full ring-2 ring-white bg-emerald-500"></span>
+          </span>
+          <span class="leading-tight min-w-0">
+            <span id="label-owner-name" class="block text-xs font-bold text-slate-900 truncate">ADMIN RCRAFT</span>
+            <span class="block text-[10.5px] text-slate-500 font-medium">Akun &amp; log (<span id="log-count-badge">0</span>)</span>
+          </span>
         </button>
       </div>
     </aside>
 
-    <!-- Kolom Konten Utama -->
-    <div class="flex-1 flex flex-col min-w-0 pb-16 lg:pb-0">
-      <!-- Top Bar (mobile + desktop) -->
-      <header class="bg-white border-b border-slate-200 px-3 sm:px-6 lg:px-8 py-2.5 sm:py-3 sticky top-0 z-20">
-        <div class="flex items-center justify-between gap-2 sm:gap-3">
-          <div class="flex items-center gap-2 min-w-0">
-            <!-- Mobile Hamburger -->
-            <button
-              type="button"
-              id="btn-mobile-menu"
-              aria-expanded="false"
-              aria-label="Buka menu navigasi"
-              class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 shrink-0"
-            >
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
-              </svg>
-            </button>
-
-            <!-- Mobile Brand Chip -->
-            <button
-              type="button"
-              data-goto="welcome"
-              class="lg:hidden flex items-center gap-1.5 shrink-0"
-              title="Beranda RCRAFT"
-            >
-              <img src="./assets/rcraft-logo.jpg" alt="RCRAFT" class="h-7 w-7 object-contain rounded-lg border border-slate-100" />
-              <span class="font-bold text-sm text-slate-900 tracking-tight">RCRAFT</span>
-            </button>
-
-            <!-- Date & Realtime Clock -->
-            <div class="hidden sm:flex items-center gap-2 bg-slate-100/80 border border-slate-200/80 px-3 py-1.5 rounded-lg text-xs">
-              <svg class="w-4 h-4 text-slate-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
-              </svg>
-              <div>
-                <span class="text-slate-400 block text-[10px] uppercase font-semibold leading-tight">Tanggal &amp; Waktu</span>
-                <span id="cal-date-text" class="font-semibold text-slate-800">Memuat tanggal...</span>
-                <span id="cal-time-text" class="text-brand-primary font-mono text-[11px] ml-1 font-semibold">(--:--:-- Real-time)</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="flex items-center gap-2 sm:gap-2.5 ml-auto shrink-0">
-            <button
-              type="button"
-              id="btn-open-log"
-              class="flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-1.5 text-xs font-semibold text-slate-700 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 hover:border-slate-300 transition-colors shadow-2xs"
-            >
-              <svg class="w-4 h-4 text-amber-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
-              </svg>
-              <span class="hidden sm:inline">Masuk / Log Aktivitas</span>
-              <span class="sm:hidden">Log</span>
-              <span id="log-count-badge" class="inline-flex items-center justify-center px-1.5 py-0.5 text-[11px] font-bold leading-none text-brand-primary bg-emerald-100 rounded-full">1</span>
-            </button>
-
-            <button
-              type="button"
-              id="btn-open-login"
-              title="Klik untuk ganti pengelola / masuk"
-              class="flex items-center gap-2.5 pl-2 border-l border-slate-200 text-left hover:opacity-85 transition-opacity"
-            >
-              <div id="user-avatar-initials" class="w-8 h-8 rounded-full bg-blue-700 text-white font-bold text-xs flex items-center justify-center shadow-2xs">
-                AR
-              </div>
-              <div class="hidden sm:block">
-                <p id="label-owner-name" class="text-xs font-bold text-slate-900 leading-tight">ADMIN RCRAFT</p>
-                <p id="label-owner-role" class="text-[10px] text-slate-500 font-medium">Admin &amp; Pengelola Sistem</p>
-              </div>
-            </button>
-          </div>
+    <div class="flex-1 min-w-0 flex flex-col min-h-screen">
+      <!-- Bar atas ringkas (HP/tablet) -->
+      <header class="lg:hidden bg-white border-b border-slate-200/80 sticky top-0 z-30">
+        <div class="px-3 sm:px-6 h-14 flex items-center gap-2">
+          <a href="#/beranda" class="flex items-center gap-2 min-w-0 shrink-0" title="Beranda RCRAFT">
+            <img src="./assets/rcraft-logo.jpg" alt="RCRAFT" class="h-9 w-9 object-contain rounded-xl border border-slate-200/80 bg-white p-0.5 shrink-0" />
+            <span class="hidden sm:block font-display font-bold text-slate-900 tracking-tight text-[15px]">RCRAFT</span>
+          </a>
+          <div data-hpp-summary class="ml-auto inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-emerald-50 border border-emerald-200/80 text-[11px] sm:text-xs whitespace-nowrap"></div>
         </div>
       </header>
 
@@ -300,64 +124,24 @@
       <main id="page-body" class="flex-1 flex flex-col"></main>
 
       <!-- Global Footer -->
-      <footer id="app-footer" class="mt-auto border-t border-slate-200 bg-white px-4 sm:px-6 py-4 text-center text-[11px] sm:text-xs text-slate-400">
-        <p>&copy; 2026 RCRAFT (RETHINK RECYCLE RECRAFT) &mdash; Sistem Perhitungan HPP UMKM Metode Activity-Based Costing.</p>
+      <footer id="app-footer" class="mt-auto border-t border-slate-200/80 bg-white px-4 sm:px-6 py-4 text-center text-[11px] sm:text-xs text-slate-400">
+        <p>&copy; 2026 RCRAFT &mdash; Sistem Perhitungan HPP UMKM Metode Activity-Based Costing.</p>
       </footer>
     </div>
-
-    <!-- Mobile Bottom Navigation Bar -->
-    <nav
-      id="mobile-bottom-nav"
-      aria-label="Navigasi cepat mobile"
-      class="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-slate-200 grid grid-cols-4 h-16 px-1 shadow-[0_-4px_20px_rgba(15,23,42,0.06)]"
-    >
-      <button type="button" data-route="dashboard" data-mobile-route="dashboard" class="mobile-nav-item flex flex-col items-center justify-center gap-1 text-[10px] font-semibold transition-colors">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <rect height="7" rx="1.5" stroke-width="2" width="7" x="3" y="3"></rect>
-          <rect height="7" rx="1.5" stroke-width="2" width="7" x="14" y="3"></rect>
-          <rect height="7" rx="1.5" stroke-width="2" width="7" x="14" y="14"></rect>
-          <rect height="7" rx="1.5" stroke-width="2" width="7" x="3" y="14"></rect>
-        </svg>
-        <span>Tampilan</span>
-      </button>
-      <button type="button" data-route="calculator" data-mobile-route="calculator" class="mobile-nav-item flex flex-col items-center justify-center gap-1 text-[10px] font-semibold transition-colors">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <rect height="20" rx="2" stroke-width="2" width="16" x="4" y="2"></rect>
-          <line stroke-width="2" x1="8" x2="16" y1="6" y2="6"></line>
-          <path d="M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01" stroke-linecap="round" stroke-width="2"></path>
-        </svg>
-        <span>Biaya</span>
-      </button>
-      <button type="button" data-route="costpools" data-mobile-route="costpools" class="mobile-nav-item flex flex-col items-center justify-center gap-1 text-[10px] font-semibold transition-colors">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
-        </svg>
-        <span>Aktivitas ABC</span>
-      </button>
-      <button type="button" data-route="profit" data-mobile-route="profit" class="mobile-nav-item flex flex-col items-center justify-center gap-1 text-[10px] font-semibold transition-colors">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
-        </svg>
-        <span>Harga Jual</span>
-      </button>
-    </nav>
   </div>
 
-  <!-- Slide-Over Drawer (Detail Penjualan Harian, Formula Harga, atau Masuk / Log Aktivitas) -->
+  <!-- Slide-Over Drawer (Akun & Log Aktivitas) -->
   <div class="fixed inset-0 bg-slate-900/40 backdrop-blur-[2px] z-50 flex justify-end hidden" id="drawer-backdrop" aria-hidden="true">
     <aside
       id="drawer-panel"
       role="dialog"
       aria-modal="true"
       aria-labelledby="drawer-title"
-      class="w-screen max-w-2xl bg-white shadow-2xl flex flex-col border-l border-slate-200 h-full overflow-hidden"
+      class="w-screen max-w-xl bg-white shadow-2xl flex flex-col border-l border-slate-200 h-full overflow-hidden"
     >
       <div id="drawer-content" class="flex flex-col h-full overflow-hidden"></div>
     </aside>
   </div>
-
-  <!-- Center Modal Root (Atur Ulang Aktivitas & Cost Driver, Tambah Produk, dll) -->
-  <div id="modal-root" class="hidden"></div>
 
   <!-- Toast -->
   <div class="toast hidden" id="app-toast" role="status" aria-live="polite"></div>

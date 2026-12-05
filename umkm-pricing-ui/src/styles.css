@@ -1,6 +1,6 @@
 :root {
   --primary: #046a38;
-  --primary-hover: #047857;
+  --primary-hover: #055830;
   --primary-soft: #ecfdf5;
   --text-muted: #64748b;
   --danger: #dc2626;
@@ -12,16 +12,23 @@
   box-sizing: border-box;
 }
 
+html,
 body {
   margin: 0;
   font-family: var(--font-sans);
-  background: #f8fafc;
+  background: #f6f8fa;
   color: #0f172a;
   -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
 }
 
-.hidden {
-  display: none !important;
+/* Sembunyikan scrollbar horizontal navigasi tahap di layar kecil */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 /* Custom Scrollbar */
@@ -40,87 +47,190 @@ body {
   background: #94a3b8;
 }
 
-/* Loading Splash Screen */
-.loading-screen {
+/* Menu utama: bawah layar di HP/tablet, sidebar vertikal mulai desktop (>= 1024px) */
+.main-nav {
   position: fixed;
-  inset: 0;
-  z-index: 100;
-  background: linear-gradient(135deg, #f8fafc 0%, #ecfdf5 100%);
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 40;
   display: grid;
-  place-items: center;
-  padding: 20px;
-  transition: opacity 0.3s ease, visibility 0.3s ease;
-}
-.loading-screen.fade-out {
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-}
-.loading-card {
-  width: min(440px, 100%);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2px;
+  padding: 6px 6px calc(6px + env(safe-area-inset-bottom, 0px));
   background: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: 24px;
-  padding: 28px 26px;
-  box-shadow: 0 18px 40px -8px rgba(4, 106, 56, 0.12);
-  text-align: center;
+  border-top: 1px solid #e2e8f0;
+  box-shadow: 0 -4px 20px rgba(15, 23, 42, 0.06);
 }
-.loading-bar-track {
-  height: 8px;
-  background: #e2e8f0;
-  border-radius: 999px;
-  overflow: hidden;
-}
-.loading-bar-fill {
-  height: 100%;
-  width: 30%;
-  background: linear-gradient(90deg, #046a38, #10b981);
-  border-radius: 999px;
-  animation: loadProgress 0.85s ease forwards;
-}
-@keyframes loadProgress {
-  from { width: 18%; }
-  to { width: 100%; }
-}
-.loading-meta {
-  margin-top: 12px;
+.main-nav-item {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  font-size: 11.5px;
+  justify-content: center;
+  gap: 3px;
+  min-height: 52px;
+  border-radius: 12px;
   color: #64748b;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, color 0.15s ease;
 }
-.btn-skip-load {
-  border: none;
-  background: transparent;
+.main-nav-item:hover {
+  color: #0f172a;
+}
+.main-nav-item:focus-visible {
+  outline: 2px solid #046a38;
+  outline-offset: 2px;
+}
+.main-nav-item.is-active {
+  background: #ecfdf5;
   color: #046a38;
-  font-family: inherit;
-  font-size: 12px;
   font-weight: 700;
-  cursor: pointer;
+}
+.app-shell {
+  padding-bottom: calc(70px + env(safe-area-inset-bottom, 0px));
+}
+@media (min-width: 1024px) {
+  .main-nav {
+    position: static;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 16px 12px;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+  }
+  .main-nav-item {
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 10px;
+    min-height: 42px;
+    padding: 0 12px;
+    font-size: 13.5px;
+  }
+  .main-nav-item:hover {
+    background: #f1f5f9;
+  }
+  .main-nav-item.is-active {
+    background: #046a38;
+    color: #ffffff;
+  }
+  .app-shell {
+    padding-bottom: 0;
+  }
+}
+
+/* Stepper tahap produksi di dalam halaman Hitung HPP */
+.stage-tab {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 6px 14px 6px 8px;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  color: #475569;
+  font-size: 12.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+.stage-tab:hover {
+  background: #f1f5f9;
+  color: #0f172a;
+}
+.stage-tab:focus-visible {
+  outline: 2px solid #046a38;
+  outline-offset: 2px;
+}
+.stage-tab-num {
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 700;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  color: #64748b;
+  flex-shrink: 0;
+}
+.stage-tab.is-done .stage-tab-num {
+  background: #d1fae5;
+  border-color: #a7f3d0;
+  color: #046a38;
+}
+.stage-tab.is-active {
+  background: #046a38;
+  border-color: #046a38;
+  color: #ffffff;
+  box-shadow: 0 2px 6px rgba(4, 106, 56, 0.18);
+}
+.stage-tab.is-active .stage-tab-num {
+  background: #ffffff;
+  border-color: #ffffff;
+  color: #046a38;
+}
+@media (min-width: 768px) {
+  .stage-tab {
+    width: 100%;
+  }
 }
 
 /* Range Slider Styling */
-input[type="range"]::-webkit-slider-thumb {
+input[type="range"].rcraft-range {
   -webkit-appearance: none;
   appearance: none;
-  width: 18px;
-  height: 18px;
-  border-radius: 50%;
-  background: #059669;
+  height: 8px;
+  border-radius: 9999px;
+  outline: none;
   cursor: pointer;
-  border: 2px solid #ffffff;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.28);
 }
-input[type="range"]::-moz-range-thumb {
-  width: 18px;
-  height: 18px;
+input[type="range"].rcraft-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
   border-radius: 50%;
-  background: #059669;
+  background: #046a38;
   cursor: pointer;
-  border: 2px solid #ffffff;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.28);
+  border: 2.5px solid #ffffff;
+  box-shadow: 0 1px 5px rgba(4, 106, 56, 0.35);
+}
+input[type="range"].rcraft-range::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #046a38;
+  cursor: pointer;
+  border: 2.5px solid #ffffff;
+  box-shadow: 0 1px 5px rgba(4, 106, 56, 0.35);
+}
+
+/* Clean Input Focus */
+.rcraft-input {
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.rcraft-input:focus {
+  outline: none;
+  border-color: #046a38;
+  box-shadow: 0 0 0 3px rgba(4, 106, 56, 0.1);
+}
+
+/* Prevent iOS Safari zoom on input focus while keeping compact desktop sizing */
+@media (max-width: 639px) {
+  input[type="text"],
+  input[type="search"],
+  select {
+    font-size: 16px !important;
+  }
 }
 
 /* Toast Notification */
@@ -142,7 +252,7 @@ input[type="range"]::-moz-range-thumb {
   .toast {
     left: 14px;
     right: 14px;
-    bottom: 78px;
+    bottom: calc(80px + env(safe-area-inset-bottom, 0px));
     text-align: center;
   }
 }

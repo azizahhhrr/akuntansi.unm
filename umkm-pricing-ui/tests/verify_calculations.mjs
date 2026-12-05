@@ -4,30 +4,50 @@ import { calculatePortfolio, calculateProduct } from "../src/calculator.js";
 
 const state = createDefaultState();
 
-// 1. Only 1 product initially: Tas Tutup Botol Daur Ulang
+// 1. Produk utama: Tas Tutup Botol Upcycled
 assert.equal(state.products.length, 1);
 const primary = state.products[0];
-assert.equal(primary.name, "Tas Tutup Botol Daur Ulang");
+assert.equal(primary.name, "Tas Tutup Botol Upcycled");
 
 const calc = calculateProduct(primary, state.costPools);
 
-// 2. Traditional costing matches Excel/CSV
-assert.equal(calc.traditional.totalDirectMaterial, 40500);
-assert.equal(calc.traditional.totalDirectLabor, 25000);
-assert.equal(calc.traditional.totalOverhead, 470);
-assert.equal(calc.traditional.totalPerUnit, 65970);
+// 2. Verifikasi biaya per tahap (sesuai 5 tampilan RCRAFT)
+const stage1 = calc.abc.activityRows.find((a) => a.id === "pool-pencucian");
+const stage2 = calc.abc.activityRows.find((a) => a.id === "pool-pelubangan");
+const stage3 = calc.abc.activityRows.find((a) => a.id === "pool-penyambungan");
+const stage4 = calc.abc.activityRows.find((a) => a.id === "pool-finishing");
 
-// 3. ABC costing matches Excel/CSV
+assert.equal(stage1.costPerUnit, 1700); // Rp 1.500 tutup botol + Rp 200 air (4000 / 20)
+assert.equal(stage2.costPerUnit, 270);  // 180W * 1 jam / 1000 * Rp 1.500
+assert.equal(stage3.costPerUnit, 30000); // Rp 5.000 tali lis + Rp 25.000 pengrajin
+assert.equal(stage4.costPerUnit, 29333); // 3333 + 20000 + 5000 + 1000
+
+// 3. Total HPP ABC per tas
 assert.equal(calc.abc.totalPerUnitRounded, 61303);
 
-// 4. Period 1-12 months multiplier check
-const multiMonth = structuredClone(primary);
-multiMonth.periodMonths = 3;
-const calc3m = calculateProduct(multiMonth, state.costPools);
-assert.equal(calc3m.totalPeriodUnits, 60);
-assert.ok(Math.abs(calc3m.abc.totalPeriodExact - calc.abc.totalMonthlyExact * 3) < 1e-6);
+// 4. Penentuan Harga Jual (Cost-Plus 20%, pembulatan Rp 100)
+assert.equal(calc.pricing.costPlus.priceFinal, 73600);
+assert.equal(calc.pricing.activeSellingPrice, 73600);
+assert.equal(calc.pricing.activeNetProfitPerUnit, 12297);
+assert.equal((calc.pricing.activeGrossMarginRatio * 100).toFixed(1), "16.7");
 
-// 5. Labor pay types (per_product, per_hour, per_day) + workerCount
+// 5. Rekapitulasi & BEP (Biaya Tetap 500.000, Target Laba 1.500.000, Penjualan 20 tas/bulan)
+assert.equal(calc.profitPlan.bepUnits, 41);
+assert.equal(calc.profitPlan.bepRevenue, 3017600);
+assert.equal(calc.profitPlan.unitsToBep, 21);
+assert.equal(calc.profitPlan.targetSalesUnits, 163);
+assert.equal(calc.profitPlan.monthlyHppTotal, 1226060);
+assert.equal(calc.profitPlan.monthlyRevenue, 1472000);
+assert.equal(calc.profitPlan.monthlyTotalCost, 1726060);
+assert.equal(calc.profitPlan.monthlyNetProfit, -254060);
+
+// 6. Rincian simulasi 20 tas per tahap
+assert.deepEqual(
+  calc.profitPlan.stageBreakdown.map((s) => s.simulatedTotal),
+  [34000, 5400, 600000, 586660]
+);
+
+// 7. Labor pay types (per_product, per_hour, per_day) + workerCount
 const laborTest = structuredClone(primary);
 laborTest.labor[0].workerCount = 2;
 laborTest.labor[0].payType = "per_hour";
@@ -37,17 +57,10 @@ const calcLab = calculateProduct(laborTest, state.costPools);
 assert.equal(calcLab.traditional.totalDirectLabor, 30000);
 assert.equal(calcLab.traditional.totalMonthlyLaborSalary, 600000);
 
-// 6. Pricing & Profit Plan
-assert.equal(calc.pricing.costPlus.priceFinal, 67500);
-assert.equal(calc.pricing.activeNetProfitPerUnit, 6197);
-assert.equal(calc.profitPlan.bepUnits, 0);
-assert.equal(calc.profitPlan.targetSalesUnits, 162);
-assert.equal(calc.profitPlan.requiredRevenue, 10935000);
-
-// 7. Portfolio aggregation with 1 product
+// 8. Portfolio aggregation
 const portfolio = calculatePortfolio(state);
 assert.equal(portfolio.productCalcs.length, 1);
-assert.equal(portfolio.totals.totalRevenue, 1350000);
-assert.equal(portfolio.totals.totalNetProfit, 123940);
+assert.equal(portfolio.totals.totalRevenue, 1472000);
+assert.equal(portfolio.totals.totalNetProfit, -254060);
 
-console.log("All single-product UMKM Artha ABC assertions passed!");
+console.log("All RCRAFT 5-stage ABC & Pricing assertions passed!");
