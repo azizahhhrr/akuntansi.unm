@@ -1,0 +1,11 @@
+{
+  "name": "rcraft-umkm-abc-pricing",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "RCRAFT UMKM Activity-Based Costing (ABC) & Pricing System with SQLite backend",
+  "scripts": {
+    "start": "node backend/server.mjs",
+    "test": "node tests/verify_calculations.mjs"
+  }
+}
