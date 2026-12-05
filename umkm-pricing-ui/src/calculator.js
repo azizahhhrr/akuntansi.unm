@@ -257,6 +257,14 @@ export function calculateProduct(product, costPools) {
   const targetProfit = Math.max(0, safeNumber(product.profitPlan.monthlyTargetProfit));
   const isProfitablePerUnit = activeNetProfitPerUnit > 0;
   const bepUnits = isProfitablePerUnit ? Math.ceil(fixedCost / activeNetProfitPerUnit) : null;
+  const bepRevenue = bepUnits !== null ? bepUnits * activeSellingPrice : null;
+  const unitsToBep = bepUnits !== null ? Math.max(0, bepUnits - soldUnits) : null;
+  const bepProgressPct =
+    bepUnits !== null && bepUnits > 0
+      ? Math.min(100, Math.round((soldUnits / bepUnits) * 100))
+      : isProfitablePerUnit
+      ? 100
+      : 0;
   const targetSalesUnits = isProfitablePerUnit
     ? Math.ceil((fixedCost + targetProfit) / activeNetProfitPerUnit)
     : null;
@@ -268,10 +276,39 @@ export function calculateProduct(product, costPools) {
   const monthlyChannelFeeTotal = soldUnits * activeChannelFeeRp;
   const monthlyGrossProfit = monthlyRevenue - monthlyHppTotal - monthlyChannelFeeTotal;
   const monthlyNetProfit = monthlyGrossProfit - fixedCost;
+  const monthlyTotalCost = monthlyHppTotal + monthlyChannelFeeTotal + fixedCost;
+
+  // Struktur Harga (komposisi 100% Harga Jual)
+  const priceDenom = Math.max(1, activeSellingPrice);
+  const directMaterialShare = Math.max(0, totalDirectMaterialExact);
+  const laborShare = Math.max(0, totalDirectLabor);
+  const overheadShare = Math.max(0, totalOverhead);
+  const profitShare = Math.max(0, activeNetProfitPerUnit);
+  const priceStructure = {
+    materialAmount: directMaterialShare,
+    laborAmount: laborShare,
+    overheadAmount: overheadShare,
+    profitAmount: profitShare,
+    channelFeeAmount: activeChannelFeeRp,
+    materialPct: (directMaterialShare / priceDenom) * 100,
+    laborPct: (laborShare / priceDenom) * 100,
+    overheadPct: (overheadShare / priceDenom) * 100,
+    profitPct: (profitShare / priceDenom) * 100,
+    channelFeePct: (activeChannelFeeRp / priceDenom) * 100,
+  };
+
+  // Rincian 4 Tahap Produksi untuk Simulasi Volume Penjualan Aktif
+  const stageBreakdown = activityRows.map((act, idx) => ({
+    stepNumber: idx + 1,
+    poolId: act.id,
+    name: act.name,
+    costPerUnit: Math.round(act.costPerUnit),
+    simulatedTotal: Math.round(act.costPerUnit * soldUnits),
+  }));
 
   const volumes = product.profitPlan.simulationVolumes?.length
     ? product.profitPlan.simulationVolumes
-    : [10, 20, 30, 40, 50, 75, 100];
+    : [soldUnits];
 
   const simulationRows = volumes.map((vol) => {
     const qty = Math.max(0, Math.round(safeNumber(vol)));
@@ -283,11 +320,11 @@ export function calculateProduct(product, costPools) {
       revenue,
       totalCost,
       netProfit: revenue - totalCost,
-      isCurrentTarget: qty === monthlyUnits,
+      isCurrentTarget: qty === soldUnits,
     };
   });
 
-  let healthStatus = "Sehat";
+  let healthStatus = "Margin Aman";
   let healthTone = "good";
   if (activeGrossMarginRatio < 0.08) {
     healthStatus = "Margin Rendah";
@@ -348,18 +385,24 @@ export function calculateProduct(product, costPools) {
       activeChannelFeeRp,
       activeNetProfitPerUnit,
       activeGrossMarginRatio,
+      priceStructure,
     },
     profitPlan: {
       fixedCost,
       targetProfit,
       isProfitablePerUnit,
       bepUnits,
+      bepRevenue,
+      unitsToBep,
+      bepProgressPct,
       targetSalesUnits,
       requiredRevenue,
       monthlyRevenue,
       monthlyHppTotal,
+      monthlyTotalCost,
       monthlyGrossProfit,
       monthlyNetProfit,
+      stageBreakdown,
       simulationRows,
     },
     healthStatus,

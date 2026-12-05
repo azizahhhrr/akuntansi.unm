@@ -1,0 +1,6 @@
+# Database SQLite lokal: dibuat otomatis (berisi data awal) saat server pertama kali dijalankan
+backend/*.db
+backend/*.db-shm
+backend/*.db-wal
+
+node_modules/
